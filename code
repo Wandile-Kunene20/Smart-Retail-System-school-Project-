@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Retail System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #4a5568;
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #4a5568;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            font-size: 3rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status.pending {
+            background: #fef5e7;
+            color: #c53030;
+        }
+
+        .status.processing {
+            background: #e6fffa;
+            color: #2d3748;
+        }
+
+        .status.completed {
+            background: #f0fff4;
+            color: #38a169;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #a0aec0;
+            transition: color 0.2s ease;
+        }
+
+        .close-modal:hover {
+            color: #4a5568;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            padding-left: 3rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .alert.success {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            color: #38a169;
+        }
+
+        .alert.error {
+            background: #fed7d7;
+            border: 1px solid #feb2b2;
+            color: #e53e3e;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .nav-tab {
+                min-width: 100px;
+                font-size: 0.9rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Retail System</h1>
+            <p class="subtitle">Modern E-commerce Solution with Advanced Features</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('login')">Login</button>
+            <button class="nav-tab" onclick="showSection('register')">Register</button>
+            <button class="nav-tab" onclick="showSection('products')">Products</button>
+            <button class="nav-tab" onclick="showSection('cart')">Cart</button>
+            <button class="nav-tab" onclick="showSection('orders')">Orders</button>
+            <button class="nav-tab" onclick="showSection('admin')">Admin</button>
+        </nav>
+
+        <!-- Login Section -->
+        <section id="login" class="content-section active">
+            <h2>Customer Login</h2>
+            <div class="alert success" id="loginSuccess">Login successful!</div>
+            <div class="alert error" id="loginError">Invalid credentials. Please try again.</div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn">🔐 Sign In</button>
+            </form>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="content-section">
+            <h2>Customer Registration</h2>
+            <div class="alert success" id="registerSuccess">Registration successful! Please login.</div>
+            <div class="alert error" id="registerError">Registration failed. Please try again.</div>
+            
+            <form id="registerForm" onsubmit="handleRegistration(event)">
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn">👤 Create Account</button>
+            </form>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="content-section">
+            <h2>Product Catalog</h2>
+            
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="content-section">
+            <h2>Shopping Cart</h2>
+            <div id="cartItems">
+                <p>Your cart is empty. Add some products!</p>
+            </div>
+            <div id="cartTotal" style="margin-top: 1rem; font-size: 1.2rem; font-weight: bold;"></div>
+            <button class="btn" onclick="checkout()" id="checkoutBtn" style="margin-top: 1rem; display: none;">
+                💳 Proceed to Checkout
+            </button>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="content-section">
+            <h2>Order History</h2>
+            <div id="ordersList">
+                <p>No orders found. Start shopping!</p>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="content-section">
+            <h2>Admin Dashboard</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Add New Product</h3>
+                    <form id="addProductForm" onsubmit="addProduct(event)">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price ($)</label>
+                            <input type="number" name="price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Quantity</label>
+                            <input type="number" name="stock" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="home">Home & Garden</option>
+                                <option value="books">Books</option>
+                                <option value="sports">Sports</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea name="description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn">➕ Add Product</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>System Statistics</h3>
+                    <div id="systemStats">
+                        <p><strong>Total Products:</strong> <span id="totalProducts">0</span></p>
+                        <p><strong>Total Orders:</strong> <span id="totalOrders">0</span></p>
+                        <p><strong>Total Customers:</strong> <span id="totalCustomers">0</span></p>
+                        <p><strong>Revenue:</strong> $<span id="totalRevenue">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeCheckoutModal()">×</button>
+            <h2>Checkout</h2>
+            <form id="checkoutForm" onsubmit="processOrder(event)">
+                <h3>Payment Information</h3>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" name="expiryDate" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" name="cvv" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" name="cardholderName" required>
+                </div>
+                
+                <h3>Shipping Address</h3>
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <textarea name="shippingAddress" rows="3" required></textarea>
+                </div>
+                
+                <div id="checkoutTotal" style="margin: 1rem 0; font-size: 1.2rem; font-weight: bold;"></div>
+                <button type="submit" class="btn">🎉 Complete Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let products = [
+            { id: 1, name: "Smartphone Pro", price: 899.99, stock: 15, category: "electronics", description: "Latest flagship smartphone with advanced features" },
+            { id: 2, name: "Wireless Earbuds", price: 199.99, stock: 30, category: "electronics", description: "Premium wireless earbuds with noise cancellation" },
+            { id: 3, name: "Designer T-Shirt", price: 49.99, stock: 50, category: "clothing", description: "Comfortable cotton t-shirt with modern design" },
+            { id: 4, name: "Smart Watch", price: 299.99, stock: 20, category: "electronics", description: "Fitness tracking smartwatch with health monitoring" },
+            { id: 5, name: "Coffee Maker", price: 129.99, stock: 12, category: "home", description: "Programmable coffee maker with thermal carafe" },
+            { id: 6, name: "Running Shoes", price: 89.99, stock: 25, category: "sports", description: "Lightweight running shoes with cushioned sole" }
+        ];
+        let customers = [];
+        let orders = [];
+        let cart = [];
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Update content when switching sections
+            if (sectionId === 'products') {
+                displayProducts();
+            } else if (sectionId === 'cart') {
+                displayCart();
+            } else if (sectionId === 'orders') {
+                displayOrders();
+            } else if (sectionId === 'admin') {
+                updateSystemStats();
+            }
+        }
+
+        // Authentication
+        function handleLogin(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            // Simple validation (in real app, this would be server-side)
+            const customer = customers.find(c => c.email === email && c.password === password);
+            
+            if (customer) {
+                currentUser = customer;
+                showAlert('loginSuccess');
+                setTimeout(() => showSection('products'), 1500);
+            } else {
+                showAlert('loginError');
+            }
+        }
+
+        function handleRegistration(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            // Password confirmation check
+            if (formData.get('password') !== formData.get('confirmPassword')) {
+                showAlert('registerError');
+                return;
+            }
+            
+            // Check if email already exists
+            if (customers.some(c => c.email === formData.get('email'))) {
+                showAlert('registerError');
+                return;
+            }
+            
+            // Create new customer
+            const newCustomer = {
+                id: customers.length + 1,
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                password: formData.get('password'), // In real app, this would be hashed
+                phone: formData.get('phone'),
+                address: formData.get('address'),
+                createdAt: new Date()
+            };
+            
+            customers.push(newCustomer);
+            showAlert('registerSuccess');
+            event.target.reset();
+            setTimeout(() => showSection('login'), 1500);
+        }
+
+        // Product Management
+        function displayProducts() {
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${getCategoryIcon(product.category)}</div>
+                    <h3>${product.name}</h3>
+                    <p style="color: #666; margin: 0.5rem 0;">${product.description}</p>
+                    <p style="font-size: 1.2rem; font-weight: bold; color: #667eea;">$${product.price}</p>
+                    <p style="color: ${product.stock > 0 ? '#38a169' : '#e53e3e'};">
+                        ${product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
+                    </p>
+                    <button class="btn" onclick="addToCart(${product.id})" 
+                            ${product.stock === 0 ? 'disabled' : ''} style="margin-top: 1rem;">
+                        🛒 Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                electronics: '📱',
+                clothing: '👕',
+                home: '🏠',
+                books: '📚',
+                sports: '⚽'
+            };
+            return icons[category] || '📦';
+        }
+
+        function searchProducts(searchTerm) {
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                product.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                product.category.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${getCategoryIcon(product.category)}</div>
+                    <h3>${product.name}</h3>
+                    <p style="color: #666; margin: 0.5rem 0;">${product.description}</p>
+                    <p style="font-size: 1.2rem; font-weight: bold; color: #667eea;">$${product.price}</p>
+                    <p style="color: ${product.stock > 0 ? '#38a169' : '#e53e3e'};">
+                        ${product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
+                    </p>
+                    <button class="btn" onclick="addToCart(${product.id})" 
+                            ${product.stock === 0 ? 'disabled' : ''} style="margin-top: 1rem;">
+                        🛒 Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Cart Management
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stock === 0) return;
+            
+            const existingItem = cart.find(item => item.productId === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ productId, quantity: 1, price: product.price });
+            }
+            
+            // Update product stock
+            product.stock -= 1;
+            displayProducts();
+            updateCartBadge();
+        }
+
+        function displayCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty. Add some products!</p>';
+                cartTotal.innerHTML = '';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.productId);
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${product.name}</h4>
+                            <p style="color: #666;">$${item.price} each</p>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.productId}, -1)">-</button>
+                            <span style="margin: 0 1rem;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.productId}, 1)">+</button>
+                            <span style="margin-left: 1rem; font-weight: bold;">$${itemTotal.toFixed(2)}</span>
+                            <button class="quantity-btn" onclick="removeFromCart(${item.productId})" style="margin-left: 1rem; color: #e53e3e;">×</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotal.innerHTML = `Total: $${total.toFixed(2)}`;
+            checkoutBtn.style.display = 'block';
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.productId === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (change > 0) {
+                // Check if we have stock
+                if (product.stock > 0) {
+                    item.quantity += change;
+                    product.stock -= change;
+                }
+            } else if (change < 0 && item.quantity > 1) {
+                item.quantity += change;
+                product.stock -= change; // This adds back to stock since change is negative
+            }
+            
+            displayCart();
+            displayProducts();
+            updateCartBadge();
+        }
+
+        function removeFromCart(productId) {
+            const item = cart.find(item => item.productId === productId);
+            const product = products.find(p => p.id === productId);
+            
+            // Return stock
+            product.stock += item.quantity;
+            
+            // Remove from cart
+            cart = cart.filter(item => item.productId !== productId);
+            
+            displayCart();
+            displayProducts();
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            // In a real app, you'd update a cart badge in the navigation
+        }
+
+        // Checkout
+        function checkout() {
+            document.getElementById('checkoutModal').classList.add('active');
+            updateCheckoutTotal();
+        }
+
+        function updateCheckoutTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('checkoutTotal').innerHTML = `Total: ${total.toFixed(2)}`;
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function processOrder(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                alert('Please login to complete your order.');
+                return;
+            }
+            
+            // Create new order
+            const orderId = orders.length + 1;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const newOrder = {
+                id: orderId,
+                customerId: currentUser.id,
+                items: [...cart],
+                total: total,
+                status: 'pending',
+                orderDate: new Date(),
+                shippingAddress: new FormData(event.target).get('shippingAddress')
+            };
+            
+            orders.push(newOrder);
+            
+            // Clear cart
+            cart = [];
+            
+            // Close modal and show success
+            closeCheckoutModal();
+            alert(`Order #${orderId} placed successfully! Total: ${total.toFixed(2)}`);
+            
+            // Refresh displays
+            displayCart();
+            updateSystemStats();
+        }
+
+        // Order Management
+        function displayOrders() {
+            const ordersList = document.getElementById('ordersList');
+            
+            if (!currentUser) {
+                ordersList.innerHTML = '<p>Please login to view your orders.</p>';
+                return;
+            }
+            
+            const userOrders = orders.filter(order => order.customerId === currentUser.id);
+            
+            if (userOrders.length === 0) {
+                ordersList.innerHTML = '<p>No orders found. Start shopping!</p>';
+                return;
+            }
+            
+            ordersList.innerHTML = userOrders.map(order => `
+                <div class="card">
+                    <h3>Order #${order.id}</h3>
+                    <p><strong>Date:</strong> ${order.orderDate.toLocaleDateString()}</p>
+                    <p><strong>Status:</strong> <span class="status ${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span></p>
+                    <p><strong>Total:</strong> ${order.total.toFixed(2)}</p>
+                    <h4>Items:</h4>
+                    <ul>
+                        ${order.items.map(item => {
+                            const product = products.find(p => p.id === item.productId);
+                            return `<li>${product.name} x${item.quantity} - ${(item.price * item.quantity).toFixed(2)}</li>`;
+                        }).join('')}
+                    </ul>
+                    <p><strong>Shipping Address:</strong> ${order.shippingAddress}</p>
+                </div>
+            `).join('');
+        }
+
+        // Admin Functions
+        function addProduct(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            const newProduct = {
+                id: products.length + 1,
+                name: formData.get('name'),
+                price: parseFloat(formData.get('price')),
+                stock: parseInt(formData.get('stock')),
+                category: formData.get('category'),
+                description: formData.get('description')
+            };
+            
+            products.push(newProduct);
+            event.target.reset();
+            displayProducts();
+            updateSystemStats();
+            alert('Product added successfully!');
+        }
+
+        function updateSystemStats() {
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('totalCustomers').textContent = customers.length;
+            
+            const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+            document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2);
+        }
+
+        // Utility Functions
+        function showAlert(alertId) {
+            const alert = document.getElementById(alertId);
+            alert.style.display = 'block';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateSystemStats();
+            
+            // Add some demo customers for testing
+            customers.push({
+                id: 1,
+                firstName: 'John',
+                lastName: 'Doe',
+                email: 'john@example.com',
+                password: 'password123',
+                phone: '555-0123',
+                address: '123 Main St, City, State 12345',
+                createdAt: new Date()
+            });
+            
+            customers.push({
+                id: 2,
+                firstName: 'Jane',
+                lastName: 'Smith',
+                email: 'jane@example.com',
+                password: 'password456',
+                phone: '555-0456',
+                address: '456 Oak Ave, City, State 12345',
+                createdAt: new Date()
+            });
+            
+            // Add some demo orders
+            orders.push({
+                id: 1,
+                customerId: 1,
+                items: [
+                    { productId: 1, quantity: 1, price: 899.99 },
+                    { productId: 2, quantity: 2, price: 199.99 }
+                ],
+                total: 1299.97,
+                status: 'completed',
+                orderDate: new Date(Date.now() - 86400000 * 3), // 3 days ago
+                shippingAddress: '123 Main St, City, State 12345'
+            });
+            
+            orders.push({
+                id: 2,
+                customerId: 2,
+                items: [
+                    { productId: 3, quantity: 3, price: 49.99 },
+                    { productId: 6, quantity: 1, price: 89.99 }
+                ],
+                total: 239.96,
+                status: 'processing',
+                orderDate: new Date(Date.now() - 86400000), // 1 day ago
+                shippingAddress: '456 Oak Ave, City, State 12345'
+            });
+            
+            updateSystemStats();
+        });
+
+        // Form validation enhancement
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        function validateCardNumber(cardNumber) {
+            // Simple validation - in real app use proper card validation
+            return /^\d{13,19}$/.test(cardNumber.replace(/\s/g, ''));
+        }
+
+        // Real-time stock updates simulation
+        function simulateStockUpdates() {
+            setInterval(() => {
+                // Randomly update stock for products
+                const randomProduct = products[Math.floor(Math.random() * products.length)];
+                const stockChange = Math.floor(Math.random() * 5) - 2; // -2 to +2
+                randomProduct.stock = Math.max(0, randomProduct.stock + stockChange);
+                
+                // If we're on the products page, refresh the display
+                if (document.getElementById('products').classList.contains('active')) {
+                    displayProducts();
+                }
+            }, 30000); // Every 30 seconds
+        }
+
+        // Start stock simulation
+        setTimeout(simulateStockUpdates, 5000);
+    </script>
+</body>
+</html>
